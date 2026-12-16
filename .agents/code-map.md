@@ -30,6 +30,6 @@ to find the right file.
 | .agents/code-map/src__pages__Logs.md | 2 | 1 KB |
 | .agents/code-map/src__pages__Sabre.md | 8 | 3 KB |
 | .agents/code-map/src__pages__Travel.md | 9 | 8 KB |
-| .agents/code-map/src__services.md | 10 | 3 KB |
+| .agents/code-map/src__services.md | 11 | 3 KB |
 | .agents/code-map/src__types.md | 10 | 8 KB |
 | .agents/code-map/src__utils.md | 3 | 1 KB |

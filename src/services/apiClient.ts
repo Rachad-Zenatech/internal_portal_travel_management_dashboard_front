@@ -1,4 +1,5 @@
 import { handleResponse } from "./helper";
+import { resolveActionMeta } from "./actionMeta";
 import { appStorage } from "../lib/storage";
 import { getApiBaseUrl, getEnv } from "../lib/env";
 
@@ -37,82 +38,6 @@ export interface ApiRequestOptions extends RequestInit {
   actionLabel?: string;
   actionSubtitle?: string;
   skipGlobalLoading?: boolean;
-}
-
-function resolveActionMeta(
-  method: string,
-  endpoint: string,
-  _body?: unknown,
-  customLabel?: string,
-  customSubtitle?: string
-): { title: string; subtitle: string } {
-  if (customLabel) {
-    return {
-      title: customLabel,
-      subtitle: customSubtitle || "Please wait while your request is being processed...",
-    };
-  }
-
-  const m = method.toUpperCase();
-  const lower = endpoint.toLowerCase();
-
-  // Authentication
-  if (lower.includes("/auth/logout") || lower.includes("/logout")) {
-    return {
-      title: "Signing Out",
-      subtitle: "Ending your session safely...",
-    };
-  }
-  if (lower.includes("/auth/login") || lower.includes("/login")) {
-    return {
-      title: "Authenticating",
-      subtitle: "Verifying your credentials...",
-    };
-  }
-
-  // RBAC & Configurations
-  if (lower.includes("/configuration/users") || lower.includes("/users")) {
-    if (m === "DELETE") return { title: "Removing User", subtitle: "Updating user access records..." };
-    if (m === "POST") return { title: "Creating User", subtitle: "Provisioning account and permissions..." };
-    return { title: "Updating User", subtitle: "Saving user details and status..." };
-  }
-
-  if (lower.includes("/configuration/roles") || lower.includes("/roles")) {
-    if (m === "DELETE") return { title: "Deleting Role", subtitle: "Removing role and attached rules..." };
-    if (m === "POST") return { title: "Creating Role", subtitle: "Saving role definitions..." };
-    return { title: "Updating Role", subtitle: "Saving role configuration..." };
-  }
-
-  if (lower.includes("/permission")) {
-    return { title: "Updating Permissions", subtitle: "Synchronizing RBAC access controls..." };
-  }
-
-  if (lower.includes("/notifications")) {
-    if (lower.includes("/read-all")) {
-      return { title: "Marking All as Read", subtitle: "Updating notifications..." };
-    }
-    return { title: "Updating Notification", subtitle: "Please wait..." };
-  }
-
-  // General fallbacks based on HTTP method
-  if (m === "DELETE") {
-    return {
-      title: "Deleting Record",
-      subtitle: "Please wait while the record is removed...",
-    };
-  }
-
-  if (m === "POST") {
-    return {
-      title: "Creating Record",
-      subtitle: "Please wait while the new record is created...",
-    };
-  }
-
-  return {
-    title: "Saving Changes",
-    subtitle: "Please wait while your changes are being saved...",
-  };
 }
 
 export const BASE_URL = getApiBaseUrl();

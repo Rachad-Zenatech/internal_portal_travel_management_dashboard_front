@@ -4,19 +4,27 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
+## src/services/actionMeta.ts (217 lines) - action meta (services)
+- `ActionMeta` (export interface) L1
+- `isIdSegment` (function) L24
+- `singularize` (function) L32
+- `humanizeSegment` (function) L43
+- `crud` (function) L55
+- `describeEndpointFallback` (function) L61
+- `resolveActionMeta` (export function) L78
+
 ## src/services/api.ts (6 lines) - api (services)
 - `getAnnualReport` (export function) L3
 
-## src/services/apiClient.ts (344 lines) - api client (services)
-- `ActiveApiAction` (export interface) L5
-- `subscribeToApiActions` (export function) L17
-- `notifyActionListeners` (function) L25
-- `ApiRequestOptions` (export interface) L36
-- `resolveActionMeta` (function) L42
-- `BASE_URL` (export const) L118
-- `getAuthHeaders` (const) L120
-- `monitoredFetch` (function) L134
-- `apiClient` (export const) L236
+## src/services/apiClient.ts (269 lines) - api client (services)
+- `ActiveApiAction` (export interface) L6
+- `subscribeToApiActions` (export function) L18
+- `notifyActionListeners` (function) L26
+- `ApiRequestOptions` (export interface) L37
+- `BASE_URL` (export const) L43
+- `getAuthHeaders` (const) L45
+- `monitoredFetch` (function) L59
+- `apiClient` (export const) L161
 
 ## src/services/duffelService.ts (93 lines) - duffel service (services)
 - `duffelService` (export const) L28 - All Duffel traffic goes through the FastAPI backend; no Duffel credentials or URLs exist in the browser.
