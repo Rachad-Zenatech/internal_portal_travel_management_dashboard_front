@@ -140,3 +140,9 @@ Do not produce lengthy explanations unless requested.
 - Keep entrypoints, routers, and page components as **thin orchestrators** that compose focused feature modules and expose clean barrel/re-export interfaces so callers stay decoupled.
 - When extending an existing module with a distinct capability, create a dedicated submodule alongside it instead of appending to an already multi-purpose file.
 - Before finishing or pushing, run `node .agents/check_file_sizes.mjs` (if present); if any file fails, refactor along true single-responsibility boundaries with clean re-exports (never add to `file_size_baseline.json`), regenerate `.agents/code-map` via `node .agents/gen_code_map.mjs`, and re-run `node .agents/check_file_sizes.mjs` until it passes.
+
+## Independent Testing & Bounded Retry Policy
+- **Separate agent for testing (no self-testing):** The implementing agent must NOT be the one that runs final functional/integration tests on its own changes. Delegate testing and verification to a separate, independent agent (e.g., a dedicated QA/verifier subagent that did not author the code) so test results and edge-case checks are objective. (The author agent may only run lightweight syntax, type, or file-size sanity checks before handing off.)
+- **Reasonable attempt limit:** Give each failure a reasonable, bounded number of targeted attempts (2-3 max) to get it right. Do not loop endlessly on the same failing fix.
+- **Try an out-of-the-box approach before giving up:** If the straightforward fix fails after initial attempts, step back and try one genuinely different, out-of-the-box approach instead of piling on patches.
+- **Stop and return if thrashing:** If too many changes are accumulating across files and nothing is working (repeated failures, high churn, or cascading regressions), stop immediately, do not keep patching blindly, and return a clear summary of what was tried, what failed, and the exact blocking issue.
